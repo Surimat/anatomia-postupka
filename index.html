@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Анатомия поступка - Telegram-канал, приёмная правовой помощи и поддержка проекта." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / превью ссылки в мессенджерах (при смене адреса сайта обновите URL ниже) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Анатомия поступка" />
+  <meta property="og:title" content="Анатомия поступка" />
+  <meta property="og:description" content="Разбираем реальные истории и новости через психологию и здравый смысл." />
+  <meta property="og:url" content="https://anatomia-postupka.github.io/" />
+  <meta property="og:image" content="https://anatomia-postupka.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Анатомия поступка" />
+
+  <!-- Twitter / Telegram large card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Анатомия поступка" />
+  <meta name="twitter:description" content="Разбираем реальные истории и новости через психологию и здравый смысл." />
+  <meta name="twitter:image" content="https://anatomia-postupka.github.io/og-image.png" />
+
+  <!-- Встроенный SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23B43636'/%3E%3Cpath fill='%23FFFFFF' d='M32 49.5l-2.4-2.2C20.8 39.2 15 34 15 27.6 15 22.3 19.2 18.2 24.4 18.2c3 0 5.8 1.4 7.6 3.6 1.8-2.2 4.6-3.6 7.6-3.6 5.2 0 9.4 4.1 9.4 9.4 0 6.4-5.8 11.6-14.6 19.7L32 49.5z'/%3E%3C/svg%3E" />
+
+  <title>Анатомия поступка</title>
+
+  <!-- Раннее применение сохранённой темы до отрисовки (без вспышки) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ap_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF8F5;
+      --bg-glow: rgba(196, 69, 69, 0.08);
+      --surface: #FFFFFF;
+      --surface-hover: #FFFDFB;
+      --border: #E5DED4;
+      --border-hover: #D2C7B9;
+      --text: #1F1D1B;
+      --text-muted: #575049;
+      --text-subtle: #635B54;
+      --chevron: #665E57;
+      --accent: #A93232;
+      --accent-hover: #912828;
+      --accent-soft: #FDF2F2;
+      --accent-text: #FFFFFF;
+      --gold-surface: #FCF9F2;
+      --gold-surface-hover: #FAF4E6;
+      --gold-border: #E5D9BF;
+      --gold-border-hover: #D4C19B;
+      --gold-icon-bg: #F5E9CE;
+      --gold-accent: #8A5D0E;
+      --gold-badge-bg: #F2E2BD;
+      --gold-badge-text: #6E4909;
+      --chip-bg: #F3EAD6;
+      --chip-hover: #EADBB9;
+      --shadow-sm: 0 1px 2px rgba(31, 29, 27, 0.04), 0 4px 12px rgba(31, 29, 27, 0.03);
+      --shadow-hover: 0 4px 16px rgba(31, 29, 27, 0.07);
+      --shadow-primary: 0 6px 20px rgba(169, 50, 50, 0.24);
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --transition: 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #151413;
+        --bg-glow: rgba(212, 82, 82, 0.12);
+        --surface: #1F1D1C;
+        --surface-hover: #262322;
+        --border: #312D2B;
+        --border-hover: #47413E;
+        --text: #F5F2EE;
+        --text-muted: #B8B0A8;
+        --text-subtle: #A69E96;
+        --chevron: #ABA39B;
+        --accent: #AC3434;
+        --accent-hover: #BE3E3E;
+        --accent-soft: rgba(214, 86, 86, 0.16);
+        --accent-text: #FFFFFF;
+        --gold-surface: #211E18;
+        --gold-surface-hover: #28241C;
+        --gold-border: #3E3626;
+        --gold-border-hover: #564A34;
+        --gold-icon-bg: rgba(226, 179, 84, 0.16);
+        --gold-accent: #E8BC61;
+        --gold-badge-bg: rgba(226, 179, 84, 0.2);
+        --gold-badge-text: #F3CE7E;
+        --chip-bg: #2E281D;
+        --chip-hover: #3B3324;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+        --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
+        --shadow-primary: 0 6px 22px rgba(172, 52, 52, 0.32);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #151413;
+      --bg-glow: rgba(212, 82, 82, 0.12);
+      --surface: #1F1D1C;
+      --surface-hover: #262322;
+      --border: #312D2B;
+      --border-hover: #47413E;
+      --text: #F5F2EE;
+      --text-muted: #B8B0A8;
+      --text-subtle: #A69E96;
+      --chevron: #ABA39B;
+      --accent: #AC3434;
+      --accent-hover: #BE3E3E;
+      --accent-soft: rgba(214, 86, 86, 0.16);
+      --accent-text: #FFFFFF;
+      --gold-surface: #211E18;
+      --gold-surface-hover: #28241C;
+      --gold-border: #3E3626;
+      --gold-border-hover: #564A34;
+      --gold-icon-bg: rgba(226, 179, 84, 0.16);
+      --gold-accent: #E8BC61;
+      --gold-badge-bg: rgba(226, 179, 84, 0.2);
+      --gold-badge-text: #F3CE7E;
+      --chip-bg: #2E281D;
+      --chip-hover: #3B3324;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-primary: 0 6px 22px rgba(172, 52, 52, 0.32);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, var(--bg-glow), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .theme-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 6px;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #CF4A40 0%, #A93232 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(169, 50, 50, 0.24);
+      flex-shrink: 0;
+    }
+
+    .avatar svg {
+      width: 36px;
+      height: 36px;
+      fill: #FFFFFF;
+    }
+
+    .title {
+      font-size: clamp(1.3rem, 4.8vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      max-width: 38ch;
+      line-height: 1.5;
+      text-wrap: balance;
+      margin-top: 4px;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      padding-left: 6px;
+    }
+
+    .card-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      min-height: 64px;
+    }
+
+    .card-link:active {
+      transform: scale(0.99);
+    }
+
+    .card-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card-link.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-text);
+      box-shadow: var(--shadow-primary);
+    }
+
+    .card-link.primary .card-sub {
+      color: #FFFFFF;
+    }
+
+    .card-link.primary .icon-box {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .card-link.primary .chevron {
+      color: #FFFFFF;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title {
+      font-size: 0.975rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      overflow-wrap: break-word;
+    }
+
+    .card-sub {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--chevron);
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    /* Compact 2-column grid for donations */
+    .donate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .donate-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      min-width: 0;
+    }
+
+    .donate-tile:active {
+      transform: scale(0.99);
+    }
+
+    .donate-tile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .donate-tile-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .donate-tile .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    .donate-tile .icon-box svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .donate-tile .card-title {
+      font-size: 0.925rem;
+    }
+
+    .donate-tile .card-sub {
+      font-size: 0.785rem;
+      line-height: 1.35;
+    }
+
+    /* Distinct warm amber/gold partner card */
+    .partner-card {
+      background: var(--gold-surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .partner-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px 12px;
+      text-decoration: none;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .partner-main:focus-visible {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: -2px;
+    }
+
+    .partner-icon {
+      background: var(--gold-icon-bg);
+      color: var(--gold-accent);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .discount-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-badge-bg);
+      color: var(--gold-badge-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .partner-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px 12px;
+      border-top: 1px dashed var(--gold-border);
+      background: var(--gold-surface-hover);
+      flex-wrap: wrap;
+    }
+
+    .promo-note {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-border);
+      background: var(--chip-bg);
+      color: var(--gold-badge-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .promo-btn:active {
+      transform: scale(0.97);
+    }
+
+    .promo-btn:focus-visible {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    .promo-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Hover effects strictly for devices with real hover (prevents sticky hover on mobile) */
+    @media (hover: hover) and (pointer: fine) {
+      .theme-btn:hover {
+        border-color: var(--border-hover);
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      .card-link:hover,
+      .donate-tile:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+        background: var(--surface-hover);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .card-link.primary:hover {
+        background: var(--accent-hover);
+        border-color: transparent;
+        box-shadow: 0 8px 24px rgba(169, 50, 50, 0.32);
+      }
+
+      .card-link:hover .chevron,
+      .donate-tile:hover .chevron,
+      .partner-main:hover .chevron {
+        transform: translateX(2px);
+      }
+
+      .partner-card:hover {
+        border-color: var(--gold-border-hover);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .promo-btn:hover {
+        background: var(--chip-hover);
+        border-color: var(--gold-border-hover);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 340px) {
+      .donate-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Landscape mobile & compact viewport adaptation */
+    @media (max-height: 540px) and (orientation: landscape) {
+      body {
+        justify-content: flex-start;
+        padding-top: 16px;
+        padding-bottom: 20px;
+      }
+
+      .page {
+        max-width: 560px;
+        gap: 16px;
+      }
+
+      .header {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        padding-right: 54px;
+      }
+
+      .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+      }
+
+      .avatar svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .subtitle {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Переключить тему оформления" title="Сменить тему">
+      <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+
+    <header class="header">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="title">Анатомия поступка</h1>
+        <p class="subtitle">Разбираем реальные истории и новости через психологию и здравый смысл</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Канал и помощь">
+      <a class="card-link primary" href="https://t.me/anatomia_postupka" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M21.5 4.5 2.8 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.4c.2.7 1.1.9 1.6.4l2.7-2.6 4.7 3.4c.6.4 1.5.1 1.7-.7l3.1-15c.2-.9-.7-1.7-1.5-1.4Z"/>
+            <path d="M7.4 15 17.5 8.5"/>
+          </svg>
+        </span>
+        <span class="card-body">
+          <span class="card-title">Telegram-канал</span>
+          <span class="card-sub">Разборы, новости и обсуждения каждый день</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </a>
+
+      <a class="card-link" href="https://t.me/postupok_help_bot" target="_blank" rel="noopener noreferrer">
+        <span class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="card-body">
+          <span class="card-title">Приёмная - правовая помощь</span>
+          <span class="card-sub">Бот поддержки, если вы попали в сложную ситуацию</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </a>
+    </section>
+
+    <section class="section" aria-label="Поддержать проект">
+      <div class="section-label">Поддержать проект</div>
+
+      <div class="donate-grid">
+        <a class="donate-tile" href="https://pay.cloudtips.ru/p/f77ee98f" target="_blank" rel="noopener noreferrer">
+          <div class="donate-tile-top">
+            <span class="icon-box" aria-hidden="true">
+              <!-- Иконка копилки / монетного вклада -->
+              <svg viewBox="0 0 24 24">
+                <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+                <path d="M2 9v1c0 1.1.9 2 2 2h1"/>
+                <path d="M16 11h.01"/>
+              </svg>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </div>
+          <span class="card-body">
+            <span class="card-title">Копилка (РФ)</span>
+            <span class="card-sub">СБП и карта, без регистрации</span>
+          </span>
+        </a>
+
+        <a class="donate-tile" href="https://boosty.to/anatomia.postupka/donate" target="_blank" rel="noopener noreferrer">
+          <div class="donate-tile-top">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </div>
+          <span class="card-body">
+            <span class="card-title">Другие страны</span>
+            <span class="card-sub">Иностранные карты через Boosty</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Скидка для подписчиков">
+      <div class="section-label">Скидка для подписчиков</div>
+
+      <div class="partner-card">
+        <a class="partner-main" href="https://yello-card.com/?ref=PKZ2RQVM" target="_blank" rel="noopener noreferrer">
+          <span class="icon-box partner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </span>
+          <span class="card-body">
+            <span class="title-row">
+              <span class="card-title">Карта VISA / eSIM</span>
+              <span class="discount-badge">-10%</span>
+            </span>
+            <span class="card-sub">Для оплаты зарубежных сервисов и поездок</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </a>
+        <div class="partner-footer">
+          <span class="promo-note">Промокод на выпуск в Yello Card:</span>
+          <button type="button" class="promo-btn" id="copyPromoBtn" aria-label="Скопировать промокод POSTUPOK">
+            <span>POSTUPOK</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const copyBtn = document.getElementById('copyPromoBtn');
+      const toast = document.getElementById('toast');
+      const mediaDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      let toastTimer = null;
+
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      const sunPath = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+      function isCurrentlyDark() {
+        const attr = root.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+        return Boolean(mediaDark && mediaDark.matches);
+      }
+
+      function syncThemeIcon() {
+        const dark = isCurrentlyDark();
+        themeIcon.innerHTML = dark ? sunPath : moonPath;
+        themeToggle.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+      }
+
+      syncThemeIcon();
+
+      if (mediaDark && mediaDark.addEventListener) {
+        mediaDark.addEventListener('change', function () {
+          if (!root.getAttribute('data-theme')) {
+            syncThemeIcon();
+          }
+        });
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const next = isCurrentlyDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        syncThemeIcon();
+        try {
+          localStorage.setItem('ap_theme', next);
+        } catch (e) {}
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('visible');
+        }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.fontSize = '16px';
+        ta.contentEditable = 'true';
+        ta.readOnly = false;
+        document.body.appendChild(ta);
+
+        let copied = false;
+        try {
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = Boolean(document.execCommand('copy'));
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+        return copied;
+      }
+
+      function handleCopyResult(ok) {
+        if (ok) {
+          showToast('Промокод POSTUPOK скопирован');
+        } else {
+          showToast('Не удалось скопировать - введите POSTUPOK вручную');
+        }
+      }
+
+      copyBtn.addEventListener('click', function () {
+        const code = 'POSTUPOK';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            handleCopyResult(true);
+          }).catch(function () {
+            handleCopyResult(fallbackCopy(code));
+          });
+        } else {
+          handleCopyResult(fallbackCopy(code));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
